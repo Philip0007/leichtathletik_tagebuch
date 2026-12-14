@@ -1,0 +1,98 @@
+/* ==========================================================
+   base.css – Variablen, Reset, App-Rahmen, Tab-Bar, FAB
+   ========================================================== */
+:root {
+  --bg: #f2f2f7;
+  --sheet-bg: #f2f2f7;
+  --card: #ffffff;
+  --card2: #f2f2f7;
+  --text: #111114;
+  --text2: #6c6c75;
+  --sep: rgba(60, 60, 67, .16);
+  --accent: #5856d6;
+  --accent-soft: rgba(88, 86, 214, .12);
+  --danger: #ff3b30;
+  --ok: #34c759;
+
+  /* Kategorie-Farben */
+  --c-wurf: #ff9500;
+  --c-kraft: #0a84ff;
+  --c-zirkel: #30c75a;
+  --c-laufen: #af52de;
+  --c-dehnen: #26c0d3;
+  --c-wettkampf: #ff375f;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .06);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, .18);
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --tabh: 54px;
+  --r: 18px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --sheet-bg: #1c1c1e;
+    --card: #1c1c1e;
+    --card2: #2c2c2e;
+    --text: #f5f5f7;
+    --text2: #9b9ba3;
+    --sep: rgba(84, 84, 88, .55);
+    --accent: #7d7aff;
+    --accent-soft: rgba(125, 122, 255, .18);
+    --shadow: 0 0 0 transparent;
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, .6);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+/* Kein Gummiband am Body, kein Doppeltipp-Zoom */
+html, body {
+  margin: 0; height: 100%; width: 100%;
+  overflow: hidden; position: fixed;
+  background: var(--bg); color: var(--text);
+  font: 16px/1.35 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+input, textarea, select { -webkit-user-select: text; user-select: text; font-size: 16px; } /* >=16px: kein iOS-Zoom */
+h1, h2, h3, p { margin: 0; }
+
+#app { position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto; width: min(100%, 520px); overflow: hidden; background: var(--bg); }
+
+.view {
+  position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  padding: calc(var(--sat) + 14px) 16px calc(var(--tabh) + var(--sab) + 110px);
+}
+
+/* ---------- Tab-Bar ---------- */
+.tabbar {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 30;
+  height: calc(var(--tabh) + var(--sab)); padding-bottom: var(--sab);
+  display: flex; border-top: .5px solid var(--sep);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px);
+}
+.tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10.5px; font-weight: 500; color: var(--text2); transition: color .15s; }
+.tab .ti { height: 26px; display: flex; align-items: center; }
+.tab.active { color: var(--accent); }
+.tab:active .ti { transform: scale(.9); }
+
+/* ---------- Schwebender + ---------- */
+.fab {
+  position: absolute; z-index: 25; right: 18px; bottom: calc(var(--tabh) + var(--sab) + 16px);
+  width: 62px; height: 62px; border-radius: 50%; color: #fff;
+  background: linear-gradient(145deg, #7b79f2, #4b49c9);
+  box-shadow: 0 8px 22px rgba(88, 86, 214, .45);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .15s ease;
+}
+.fab:active { transform: scale(.92); }
+.fab.hidden { transform: scale(0); pointer-events: none; }
